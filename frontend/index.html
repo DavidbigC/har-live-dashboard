@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HAR Application — Live Vol Advisor</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --bg:#f8fafc; --card:#ffffff;
+          --green:#16a34a; --red:#dc2626; --blue:#1e40af; --amber:#f59e0b;
+          --purple:#7c3aed; --cyan:#0891b2; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0;
+         background: var(--bg); color: var(--ink); }
+  header { padding: 14px 28px; background: var(--card);
+           border-bottom: 2px solid #6366f1;
+           display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; }
+  header .pill { background:#eef2ff; color:#1e40af; padding:4px 10px;
+                 border-radius:6px; font-size:12px; font-weight:600; }
+  header .status-ok  { background:#ecfdf5; color:#065f46; }
+  header .status-bad { background:#fef2f2; color:#991b1b; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+         padding: 18px 28px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .card h2 { margin: 0 0 10px 0; color: var(--blue); font-size: 16px; }
+  .ticket { padding: 12px 14px; border-radius: 8px; background: #f1f5f9;
+            border-left: 6px solid var(--cyan); margin-bottom: 12px; }
+  .ticket.long-strad  { border-left-color: var(--green); }
+  .ticket.short-strad { border-left-color: var(--red); }
+  .ticket.long-strang { border-left-color: var(--cyan); }
+  .ticket.short-strang{ border-left-color: var(--purple); }
+  .tk-head { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap;
+             padding-bottom: 6px; border-bottom: 1px solid #e2e8f0;
+             margin-bottom: 6px; }
+  .tk-asset { font-size: 22px; font-weight: 700; }
+  .tk-intent { padding: 3px 9px; border-radius: 4px; color: white;
+               font-weight: 600; font-size: 12px; }
+  .tk-h { color: var(--muted); font-size: 14px; }
+  .tk-when { margin-left: auto; color: var(--muted); font-size: 12px; }
+  .tk-row { font-size: 13px; margin: 3px 0; }
+  .tk-row b { color: var(--ink); }
+  .tk-rationale { margin-top: 6px; padding: 6px 10px; background:#fff7ed;
+                  border-left: 3px solid var(--amber); font-size: 12px;
+                  color: #475569; border-radius: 3px; }
+  code { background: #fef3c7; padding: 1px 5px; border-radius: 3px; font-size:12.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 4px 8px; border-bottom: 1px solid #e2e8f0; text-align: right; }
+  th { background: #eef2ff; color: var(--blue); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  .muted { color: var(--muted); font-size: 12px; }
+  button { background: var(--blue); color: white; border: 0; border-radius: 6px;
+           padding: 6px 14px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #1e3a8a; }
+  .full { grid-column: 1 / -1; }
+  .stand-aside { padding: 14px; background:#fffbeb; border-left:4px solid var(--amber);
+                 border-radius: 4px; color:#78350f; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>HAR Application</h1>
+  <span class="pill">Live Vol Advisor (Model B v4)</span>
+  <span class="pill" id="health-pill">connecting…</span>
+  <span style="margin-left:auto" class="muted" id="last-tick">—</span>
+  <button id="refresh-btn">Re-evaluate strategy now</button>
+</header>
+<main>
+  <section class="card">
+    <h2>ETH — recommendation</h2>
+    <div id="eth-ticket"></div>
+    <div id="eth-chart" style="height: 380px;"></div>
+  </section>
+  <section class="card">
+    <h2>BTC — recommendation</h2>
+    <div id="btc-ticket"></div>
+    <div id="btc-chart" style="height: 380px;"></div>
+  </section>
+
+  <section class="card full">
+    <h2>DVOL (Deribit volatility index, 1m)</h2>
+    <div id="dvol-chart" style="height: 280px;"></div>
+  </section>
+
+  <section class="card">
+    <h2>Latest strategy snapshot</h2>
+    <div id="strategy-table"></div>
+  </section>
+
+  <section class="card">
+    <h2>Recent collector runs</h2>
+    <div id="runs-table"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

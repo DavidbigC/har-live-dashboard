@@ -1,0 +1,4 @@
+fastapi>=0.115
+uvicorn[standard]>=0.29
+httpx>=0.25
+apscheduler>=3.10
